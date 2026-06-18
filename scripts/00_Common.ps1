@@ -35,10 +35,11 @@ param(
     [string]$SystemName = $env:COMPUTERNAME,
     [string]$BaseBackupRoot = "D:\SystemRekonstruktion_Backup",
     [string]$BaseLogRoot = "D:\SystemRekonstruktion_Logs",
-    [switch]$h
+    [Alias("h","?")]
+    [switch]$HelpMode
 )
 
-if ($h) {
+if ($HelpMode) {
     Get-Help $PSCommandPath -Full
     exit 0
 }

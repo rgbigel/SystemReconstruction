@@ -20,8 +20,9 @@ Systemname wird automatisch aus dem Backup-Pfad extrahiert.
 .PARAMETER BackupRoot
 Pfad zu einem Backup-Verzeichnis.
 
-.PARAMETER h
+.PARAMETER HelpMode
 Zeigt die Hilfe an.
+Alias: h, ?
 
 .EXAMPLE
 .\03_Restore_Settings.ps1 -BackupRoot "D:\SystemRekonstruktion_Backup\D5P0 20260612_1530"
@@ -33,10 +34,11 @@ Registry-Import bleibt manuell.
 [CmdletBinding()]
 param(
     [string]$BackupRoot,
-    [switch]$h
+    [Alias("h","?")]
+    [switch]$HelpMode
 )
 
-if ($h) {
+if ($HelpMode) {
     Get-Help $PSCommandPath -Full
     exit 0
 }

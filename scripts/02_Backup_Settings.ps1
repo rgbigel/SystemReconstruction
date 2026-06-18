@@ -17,8 +17,9 @@ Sichert Settings fuer Rebuild. Version 1.0.0
 Erzeugt ein vollstaendiges Settings-Backup unter:
 D:\SystemRekonstruktion_Backup\<Systemname> <Timestamp>\settings\
 
-.PARAMETER h
+.PARAMETER HelpMode
 Zeigt die Hilfe an.
+Alias: h, ?
 
 .EXAMPLE
 .\02_Backup_Settings.ps1
@@ -29,10 +30,11 @@ Erfordert Administratorrechte.
 
 [CmdletBinding()]
 param(
-    [switch]$h
+    [Alias("h","?")]
+    [switch]$HelpMode
 )
 
-if ($h) {
+if ($HelpMode) {
     Get-Help $PSCommandPath -Full
     exit 0
 }

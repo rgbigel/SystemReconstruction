@@ -17,8 +17,9 @@ Exportiert Paketlisten fuer Rebuild. Version 1.0.0
 Erzeugt ein System- und Zeitstempel-spezifisches Paketbackup unter:
 D:\SystemRekonstruktion_Backup\<Systemname> <Timestamp>\packages\
 
-.PARAMETER h
+.PARAMETER HelpMode
 Zeigt die Hilfe an.
+Alias: h, ?
 
 .EXAMPLE
 .\01_Export_Paketquellen.ps1
@@ -29,10 +30,11 @@ Erfordert WinGet 1.4+, optional Chocolatey/pip.
 
 [CmdletBinding()]
 param(
-    [switch]$h
+    [Alias("h","?")]
+    [switch]$HelpMode
 )
 
-if ($h) {
+if ($HelpMode) {
     Get-Help $PSCommandPath -Full
     exit 0
 }

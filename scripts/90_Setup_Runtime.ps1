@@ -17,8 +17,9 @@ Richtet Runtime-Skripte ein. Version 1.0.0
 Kopiert die wichtigsten Skripte nach D:\cmd, damit sie auch bei defektem C:
 verfuegbar bleiben.
 
-.PARAMETER h
+.PARAMETER HelpMode
 Zeigt die Hilfe an.
+Alias: h, ?
 
 .EXAMPLE
 .\90_Setup_Runtime.ps1
@@ -30,10 +31,11 @@ D:\cmd wird automatisch erstellt.
 [CmdletBinding()]
 param(
     [string]$CmdRoot = "D:\cmd",
-    [switch]$h
+    [Alias("h","?")]
+    [switch]$HelpMode
 )
 
-if ($h) {
+if ($HelpMode) {
     Get-Help $PSCommandPath -Full
     exit 0
 }
