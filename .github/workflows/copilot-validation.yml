@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Copilot: Validate Profile",
+      "type": "shell",
+      "command": "pwsh",
+      "args": [
+        "-File",
+        "${workspaceFolder}/scripts/Validate-CopilotProfile.ps1"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
